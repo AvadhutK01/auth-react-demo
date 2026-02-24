@@ -50,7 +50,10 @@ const AuthForm = () => {
 
       if (res.ok) {
         const data = await res.json();
-        authCtx.login(data.idToken);
+        const expirationTime = new Date(
+          new Date().getTime() + 300000
+        );
+        authCtx.login(data.idToken, expirationTime.toISOString());
       } else {
         const data = await res.json();
         let errorMessage = 'Authentication failed!';
